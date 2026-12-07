@@ -21,6 +21,16 @@ use Joomla\CMS\Uri\Uri;
 $app = Factory::getApplication();
 $context = Factory::getApplication()->input->getCmd('context');
 
+// Datum und Uhrzeit untereinander (Format "d/m/Y - H:i" wird am " - " geteilt)
+$dateParts = explode(' - ', $this->dateFormat, 2);
+$listDate  = function ($date) use ($dateParts) {
+    if (count($dateParts) < 2) {
+        return HTMLHelper::_('date', $date, $dateParts[0]);
+    }
+
+    return HTMLHelper::_('date', $date, $dateParts[0]) . '<br><span class="k2DateTime">' . HTMLHelper::_('date', $date, $dateParts[1]) . '</span>';
+};
+
 ?>
 
 <?php if ($app->isClient('site') || $context == "modalselector"): ?>
@@ -98,14 +108,14 @@ $context = Factory::getApplication()->input->getCmd('context');
                     <th class="k2ui-center">
                         <?php echo HTMLHelper::_('grid.sort', 'K2_PUBLISHED', 'i.published', @$this->lists['order_Dir'], @$this->lists['order']); ?>
                     </th>
-                    <th class="k2ui-hide-on-mobile">
+                    <th class="k2ui-hide-on-mobile k2CategoryCell">
                         <?php echo HTMLHelper::_('grid.sort', 'K2_CATEGORY', 'category', @$this->lists['order_Dir'], @$this->lists['order']); ?>
                     </th>
                     <th class="k2ui-hide-on-mobile">
                         <?php echo HTMLHelper::_('grid.sort', 'K2_AUTHOR', 'author', @$this->lists['order_Dir'], @$this->lists['order']); ?>
                     </th>
                     <th class="k2ui-hide-on-mobile">
-                        <?php echo HTMLHelper::_('grid.sort', 'K2_LAST_MODIFIED_BY', 'moderator', @$this->lists['order_Dir'], @$this->lists['order']); ?>
+                        <?php echo HTMLHelper::_('grid.sort', 'K2_MODIFIED_BY', 'moderator', @$this->lists['order_Dir'], @$this->lists['order']); ?>
                     </th>
                     <th class="k2ui-center k2ui-hide-on-mobile">
                         <?php echo HTMLHelper::_('grid.sort', 'K2_ACCESS_LEVEL', 'i.access', @$this->lists['order_Dir'], @$this->lists['order']); ?>
@@ -222,7 +232,7 @@ $context = Factory::getApplication()->input->getCmd('context');
                                         <?php endif; ?>
 
                                         <?php if (!empty($row->moderator)): ?>
-                                            | <?php echo Text::_('K2_LAST_MODIFIED_BY'); ?>:
+                                            | <?php echo Text::_('K2_MODIFIED_BY'); ?>:
                                             <?php if ($this->user->gid > 23 && $context != "modalselector"): ?>
                                                 <a href="<?php echo Route::_('index.php?option=com_k2&view=user&cid=' . $row->modified_by); ?>"><?php echo $row->moderator; ?></a>
                                             <?php else: ?>
@@ -234,7 +244,7 @@ $context = Factory::getApplication()->input->getCmd('context');
                             </td>
                             <td class="k2ui-center"><?php echo $row->featuredStatus; ?></td>
                             <td class="k2ui-center"><?php echo $row->status; ?></td>
-                            <td class="k2ui-hide-on-mobile">
+                            <td class="k2ui-hide-on-mobile k2CategoryCell">
                                 <?php if ($context == "modalselector"): ?>
                                     <?php echo $row->category; ?>
                                 <?php else: ?>
@@ -261,8 +271,8 @@ $context = Factory::getApplication()->input->getCmd('context');
                                 <?php endif; ?>
                             </td>
                             <td class="k2ui-center k2ui-hide-on-mobile"><?php echo $row->groupname; ?></td>
-                            <td class="k2Date k2ui-hide-on-mobile"><?php echo HTMLHelper::_('date', $row->created, $this->dateFormat); ?></td>
-                            <td class="k2Date k2ui-hide-on-mobile"><?php echo ($row->modified == $this->nullDate) ? Text::_('K2_NEVER') : HTMLHelper::_('date', $row->modified, $this->dateFormat); ?></td>
+                            <td class="k2Date k2ui-hide-on-mobile"><?php echo $listDate($row->created); ?></td>
+                            <td class="k2Date k2ui-hide-on-mobile"><?php echo ($row->modified == $this->nullDate) ? Text::_('K2_NEVER') : $listDate($row->modified); ?></td>
                             <td class="k2ui-center k2ui-hide-on-mobile"><?php echo $row->hits ?></td>
                             <td class="k2ui-center k2ui-hide-on-mobile">
                                 <?php if (File::exists(JPATH_SITE . '/media/k2/items/cache/' . md5("Image" . $row->id) . '_XL.jpg')): ?>

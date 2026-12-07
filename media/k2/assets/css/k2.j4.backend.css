@@ -384,3 +384,13 @@ form input[readonly] {
 
 /* Weitere Kategorien (Plugin K2 - Weitere Kategorien) unter der Hauptkategorie */
 #k2AdminContainer .k2ui-additional-categories { font-size: 12px; color: #6c757d; margin-top: 2px; }
+#k2AdminContainer .k2Date .k2DateTime { font-size: 12px; color: #6c757d; }
+
+/* Artikelliste: schmale Spalten nur so breit wie nötig, der Titel bekommt den Rest */
+#k2AdminContainer #k2ItemsList > thead > tr > th:not(.title) { width: 1%; white-space: nowrap; }
+#k2AdminContainer #k2ItemsList > thead > tr > th,
+#k2AdminContainer #k2ItemsList > tbody > tr > td { padding-left: .4rem; padding-right: .4rem; }
+#k2AdminContainer #k2ItemsList > tbody > tr > td.k2ui-center,
+#k2AdminContainer #k2ItemsList > tbody > tr > td.k2Date,
+#k2AdminContainer #k2ItemsList > tbody > tr > td.k2ui-hide-on-mobile:not(.k2CategoryCell) { white-space: nowrap; }
+#k2AdminContainer #k2ItemsList > tbody > tr > td.k2CategoryCell { min-width: 8rem; }
